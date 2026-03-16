@@ -1,0 +1,9 @@
+# Request: lenght of trajectories per patch and an array of 3D trajectories
+ur10_fiber_draping/Trajectory[] trajectories
+float32 paths_length_per_patch
+float32 long_trajectory_speed_scale
+float32 short_trajectory_speed_scale
+bool dry_run
+---
+# Response: 
+bool success  # flag of success of draping process

@@ -1,0 +1,9 @@
+# Request: four float parameters, for example for trajectory generation parameters
+float64 top_diameter
+float64 bottom_diameter
+float64 height
+float64 brush_size
+float64 brush_pressure
+---
+# Response: an array of 3D trajectories
+ur10_fiber_draping/Trajectory[] trajectories  # Each trajectory is a list of 3D points

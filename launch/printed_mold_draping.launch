@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<launch>
+    <arg name="top_diameter" default="9.0" />
+    <arg name="bottom_diameter" default="34.0" />
+    <arg name="height" default="8.9" />
+    <arg name="brush_size" default="2.5" />
+    <arg name="brush_pressure_in_cm" default="0.2" />
+
+    <arg name="paths_length_per_patch" default="0.2" />
+    <arg name="long_trajectory_speed_scale" default="1" />
+    <arg name="short_trajectory_speed_scale" default="1" />
+
+    <arg name="dry_run" default="true" />
+    
+    <!-- Parameters for trajectory generation (used in GenerateTrajectoryRequest) -->
+    <param name="draping_client_printed_mold/top_diameter" value="$(arg top_diameter)" /> 
+    <param name="draping_client_printed_mold/bottom_diameter" value="$(arg bottom_diameter)" /> 
+    <param name="draping_client_printed_mold/height" value="$(arg height)" />
+    <param name="draping_client_printed_mold/brush_size" value="$(arg brush_size)" />
+    <param name="draping_client_printed_mold/brush_pressure_in_cm" value="$(arg brush_pressure_in_cm)" />
+
+    <!-- Parameters for draping execution (used in ExecuteDrapingRequest) -->
+    <param name="draping_client_printed_mold/paths_length_per_patch" value="$(arg paths_length_per_patch)" />
+    <param name="draping_client_printed_mold/long_trajectory_speed_scale" value="$(arg long_trajectory_speed_scale)" />
+    <param name="draping_client_printed_mold/short_trajectory_speed_scale" value="$(arg short_trajectory_speed_scale)" />
+    <param name="draping_client_printed_mold/dry_run" type="bool" value="$(arg dry_run)" />
+
+
+    <!-- Server Node 1: Provides GenerateTrajectory service -->
+    <node name="trajectories_server_printed_mold" pkg="ur10_fiber_draping" type="trajectories_server_printed_mold.py" output="screen">
+        <param name="service_name" value="generate_trajectory" />
+    </node>
+
+    <!-- Server Node 2: Provides ExecuteDraping service -->
+    <node name="draping_server_printed_mold" pkg="ur10_fiber_draping" type="draping_server_printed_mold.py" output="screen">
+        <param name="service_name" value="execute_draping" />
+    </node>
+
+    <!-- Client Node: Calls GenerateTrajectory and ExecuteDraping services -->
+    <node name="draping_client_printed_mold" pkg="ur10_fiber_draping" type="draping_client_printed_mold.py" output="screen">
+        <param name="generate_trajectory_service" value="/generate_trajectory" />
+        <param name="execute_draping_service" value="/execute_draping" />
+    </node>
+
+    <!-- Velocity Calculator Node: Calculates robot's end effector's velocity and publishes it -->
+    <node name="velocity_tracking_node" pkg="ur10_fiber_draping" type="eef_cart_velocity.py" output="screen">
+    </node>
+</launch>
+
